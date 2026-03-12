@@ -1,0 +1,54 @@
+import React,{useState} from "react"
+import axios from "axios"
+
+function Signup(){
+
+const [name,setName]=useState("")
+const [email,setEmail]=useState("")
+const [password,setPassword]=useState("")
+
+const signup=async(e)=>{
+
+e.preventDefault()
+
+await axios.post("http://localhost:3000/api/signup",{
+name,
+email,
+password
+})
+
+alert("signup Successful")
+
+}
+
+return(
+
+<form onSubmit={signup} className="card">
+
+<h2>Signup</h2>
+
+<input
+placeholder="Name"
+onChange={(e)=>setName(e.target.value)}
+/>
+
+<input
+placeholder="Email"
+onChange={(e)=>setEmail(e.target.value)}
+/>
+
+<input
+type="password"
+placeholder="Password"
+onChange={(e)=>setPassword(e.target.value)}
+/>
+
+<button>signup</button>
+
+</form>
+
+)
+
+}
+
+export default Signup
